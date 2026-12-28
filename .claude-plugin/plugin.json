@@ -1,0 +1,6 @@
+{
+  "name": "harness",
+  "version": "0.1.0",
+  "description": "Plan, code and review workflow with the plan as the contract",
+  "author": { "name": "Alex Perez Garcia" }
+}
