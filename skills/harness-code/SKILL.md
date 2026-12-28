@@ -1,12 +1,11 @@
 ---
-name: code
+name: harness-code
 description: Implement an approved plan from docs/plans, or fix the findings of a review of that plan. Only implements; does not redefine requirements or review itself. Use when an approved plan is ready to be coded.
-argument-hint: <plan path> [review path]
 ---
 
 # Code
 
-Arguments: $ARGUMENTS
+Input: the path of the plan and, when fixing, the path of the review.
 
 Implement what the plan says and nothing else: no extra features, unrelated refactors or scope changes. Do not commit or start the review. Talk to the user in their language.
 
@@ -20,7 +19,7 @@ Implement what the plan says and nothing else: no extra features, unrelated refa
 Go through the tasks respecting their dependencies.
 
 - **By default, implement them yourself**, one at a time.
-- **In parallel**, only if at least two tasks are ready, sizeable and share no files or packages. Launch one subagent per task with the Agent tool, at most three at a time, all in the same working directory. If you doubt they are independent, run them serially.
+- **In parallel**, only if your environment supports subagents and at least two tasks are ready, sizeable and share no files or packages. Launch one subagent per task, at most three at a time, all in the same working directory. If you doubt they are independent, run them serially.
 
 Each subagent gets the plan's path, its task ID and these rules: read the plan, touch only its task's files, run no git commands that modify the repository, launch no other agents, run its task's verification, and return the changed files, the result and any blocker.
 

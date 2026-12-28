@@ -5,7 +5,7 @@ Omit empty sections, except "Out of scope".
 ````markdown
 ---
 status: draft           # draft | approved | implemented | verified
-base:                   # starting commit; filled in by harness:code
+base:                   # starting commit; filled in by harness-code
 playbooks: []           # reserved; not used yet
 ---
 
