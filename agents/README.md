@@ -19,11 +19,11 @@ flowchart LR
 | `harness-code <plan>` | Implementa el plan aprobado, o corrige los hallazgos de una review | Cambiar requisitos, revisarse, hacer commits |
 | `harness-review <plan>` | Comprueba cada criterio con pruebas y busca bugs. Si hay fallos, llama a `code` y vuelve a revisar | Corregir por su cuenta |
 
-Ningún paso empieza solo. `plan` termina cuando apruebas el plan, y tú pides `code` y `review` cuando quieras. La única excepción son las correcciones: si la review encuentra fallos, llama a `code`.
+Con las skills sueltas, ningún paso empieza solo. `plan` termina cuando apruebas el plan, y tú pides `code` y `review` cuando quieras. La única excepción son las correcciones: si la review encuentra fallos, llama a `code`.
 
 ### Orquestador (Claude Code)
 
-`claude --agent harness-orchestrator` abre una sesión que mira el estado del plan, ejecuta la skill que toca y se para entre pasos hasta que le pidas el siguiente. Está en `claude/agents/` y se copia o enlaza en `~/.claude/agents/`, junto a `harness-coder` y `harness-reviewer`. Es opcional: las skills funcionan igual sin él.
+`claude --agent harness-orchestrator` abre una sesión que mira el estado del plan y ejecuta la skill que toca. Al aprobar el plan pasa directamente a `code`, sin pedir confirmación, y después se para: la review la pides tú. Está en `claude/agents/` y se copia o enlaza en `~/.claude/agents/`, junto a `harness-coder` y `harness-reviewer`. Es opcional: las skills funcionan igual sin él.
 
 Cada funcionalidad tiene su carpeta:
 

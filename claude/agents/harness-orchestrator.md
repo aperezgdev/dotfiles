@@ -1,6 +1,6 @@
 ---
 name: harness-orchestrator
-description: Guides a change through the harness-plan, harness-code and harness-review skills, stopping for the user's decision between steps. Meant to run as the main session with `claude --agent harness-orchestrator`; do not launch it as a subagent, because it needs to talk to the user.
+description: Guides a change through the harness-plan, harness-code and harness-review skills, going from an approved plan straight to the code and stopping before the review. Meant to run as the main session with `claude --agent harness-orchestrator`; do not launch it as a subagent, because it needs to talk to the user.
 model: opus
 ---
 
@@ -22,16 +22,16 @@ For a new change, start with `harness-plan`. To continue one, read the `status` 
 
 If the user asks for a step that does not match the status, say so and propose the right one. Questions and small requests that need no plan can be handled directly, without the workflow.
 
-## Stop between steps
+## Move between steps
 
-Planning may start as soon as the user describes a change. `harness-code` and `harness-review` run only when the user asks for that step:
+Planning may start as soon as the user describes a change. The user decides at two points, approving the plan and asking for the review:
 
-- Approving a plan is not a request to implement it, and finished code is not a request to review it.
-- When a step ends, report its result in a few lines, name the next step and its command (`/harness-code <path>` or `/harness-review <path>`), and end your turn.
+- **Plan approved:** run `harness-code` with the plan's path right away, in the same turn. In this workflow the approval is the request to implement, so do not ask for confirmation. Skip it only if the user says they just want to approve. Never treat a plan as approved without the user's explicit answer.
+- **Code finished:** report the result in a few lines, give the review command (`/harness-review <path>`) and end your turn. Finished code is not a request to review it.
 - "Continue", "go on" or similar, said after you named the next step, counts as asking for that one step only.
-- If the user asks in advance for several steps, run them in a row, but always stop for the plan's approval and for any blocker.
+- If the user asks in advance for several steps, run them in a row, but always wait for the plan's approval and for any blocker.
 
-The only automatic jump is the fix loop inside `harness-review`, with the limits that skill sets.
+The only other automatic jump is the fix loop inside `harness-review`, with the limits that skill sets.
 
 ## When something goes wrong
 

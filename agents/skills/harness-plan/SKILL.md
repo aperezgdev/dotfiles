@@ -55,5 +55,5 @@ Take the fingerprint again. If it changed, tell the user which files changed bef
 
 Summarize the criteria, assumptions and tasks in the chat, with the plan's path and the batches, if any. Offer exactly two options: approve or make changes. Do not offer to implement. A plan with open questions cannot be approved.
 
-- **Approve:** set `status: approved`, tell the user they can implement it with `/harness-code <plan's path>`, and stop. Never run `harness-code` or start implementing on your own: approving the plan is not a request to implement it.
+- **Approve:** set `status: approved`, tell the user they can implement it with `/harness-code <plan's path>`, and stop. Never run `harness-code` or start implementing on your own: approving the plan is not a request to implement it. The only exception is a session running as the `harness-orchestrator` agent, which goes on to `harness-code` after the approval.
 - **Changes:** apply them and ask for approval again.

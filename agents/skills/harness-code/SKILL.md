@@ -1,7 +1,7 @@
 ---
 name: harness-code
 model: sonnet
-description: Implement an approved plan from docs/plans, or fix the findings of a review of that plan. Only implements; does not redefine requirements or review itself. Use only when the user explicitly asks to implement a plan, or when harness-review sends findings to fix; never start it on your own when a plan is approved.
+description: Implement an approved plan from docs/plans, or fix the findings of a review of that plan. Only implements; does not redefine requirements or review itself. Use only when the user explicitly asks to implement a plan, when harness-review sends findings to fix, or when the harness-orchestrator agent continues after the user approves a plan; otherwise never start it on your own when a plan is approved.
 ---
 
 # Code
