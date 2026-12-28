@@ -42,4 +42,4 @@ If the plan is contradictory, impossible or missing an important decision, stop,
 
 Run the global verification. If it passes, set `status: implemented`. Report the tasks done, the actual verification results and any deviations. If something fails and you cannot fix it, say so and leave the status unchanged.
 
-Then stop. Do not run `harness-review` on your own: tell the user they can ask for it with the plan's path. The only exception is fix mode when `harness-review` called you: return to its loop.
+Then stop. Do not run `harness-review` on your own: tell the user they can ask for it with the plan's path. There are two exceptions: in fix mode, when `harness-review` called you, return to its loop; and a session running as the `harness-orchestrator` agent goes on to `harness-review`.

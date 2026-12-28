@@ -23,7 +23,7 @@ Con las skills sueltas, ningún paso empieza solo. `plan` termina cuando aprueba
 
 ### Orquestador (Claude Code)
 
-`claude --agent harness-orchestrator` abre una sesión que mira el estado del plan y ejecuta la skill que toca. Al aprobar el plan pasa directamente a `code`, sin pedir confirmación, y después se para: la review la pides tú. Está en `claude/agents/` y se copia o enlaza en `~/.claude/agents/`, junto a `harness-coder` y `harness-reviewer`. Es opcional: las skills funcionan igual sin él.
+`claude --agent harness-orchestrator` abre una sesión que mira el estado del plan y ejecuta la skill que toca. Al aprobar el plan ejecuta `code` y después `review`, sin pedir confirmación. Solo se para antes si hay un bloqueo o falla la verificación. Está en `claude/agents/` y se copia o enlaza en `~/.claude/agents/`, junto a `harness-coder` y `harness-reviewer`. Es opcional: las skills funcionan igual sin él.
 
 Cada funcionalidad tiene su carpeta:
 

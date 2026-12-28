@@ -1,6 +1,6 @@
 ---
 name: harness-review
-description: Verify that an implementation meets every criterion of a plan from docs/plans, with evidence for each, and send failures to harness-code to be fixed. Use only when the user explicitly asks to review a plan's implementation; never start it on your own when the code is finished.
+description: Verify that an implementation meets every criterion of a plan from docs/plans, with evidence for each, and send failures to harness-code to be fixed. Use only when the user explicitly asks to review a plan's implementation, or when the harness-orchestrator agent continues after harness-code; otherwise never start it on your own when the code is finished.
 allowed-tools: Read Grep Glob Edit(docs/plans/**)
 ---
 
