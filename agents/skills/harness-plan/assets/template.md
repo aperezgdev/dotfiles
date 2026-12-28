@@ -41,6 +41,13 @@ Decisions the implementer must respect: components, contracts, data model and er
 - Depends on: none
 - Files: `path/a.go`, `path/a_test.go`
 - Verify: `<command>`
+- Complex: <reason; only for tasks that need a more capable model>
+
+## Batches
+Only with four or more tasks.
+1. T-01
+2. T-02, T-03 (parallel)
+3. T-04
 
 ## Global verification
 - `<build, test and lint commands for the whole project>`
